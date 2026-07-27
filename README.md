@@ -1,247 +1,64 @@
-# **Marketing Campaign Performance Analysis Dashboard**
+# 📊 Retail Portfolio & Inventory Strategy Optimization
 
+> **Analisis Strategis Optimasi Portofolio Produk & Efisiensi Stok Gudang**
 
+---
 
-### **Project Overview**
+## 📌 Executive Summary
 
+Dalam industri retail, keberhasilan bisnis tidak hanya ditentukan oleh besarnya persentase margin keuntungan, tetapi juga oleh **kecepatan pergerakan barang (*inventory turnover*)** dan **efisiensi modal kerja**. 
 
+Proyek ini bertujuan untuk mengevaluasi portofolio produk retail dengan mengombinasikan analisis pergerakan stok (*Moving Category*) dan kontribusi pendapatan (*Revenue Contribution*). Hasil analisis memberikan rekomendasi konkret untuk mengatasi penumpukan stok yang tidak produktif serta mengoptimalkan ruang gudang demi menjaga kelancaran arus kas (*cash flow*).
 
-This project analyzes the effectiveness and profitability of marketing campaigns using Power BI. The objective is to evaluate campaign performance throughout the marketing funnel, identify factors associated with higher Click-Through Rate (CTR), and assess business outcomes through ROI, CPA, and Conversion Rate metrics.
+---
 
+## ❓ Problem Statement
 
+> *Dalam industri retail, tantangan terbesar bukan hanya sekadar menjual produk dengan margin tinggi, melainkan mengelola perputaran stok secara efisien demi menjaga kelancaran arus kas. Tanpa evaluasi pergerakan barang yang tepat, penumpukan stok yang lambat terjual berisiko mengunci modal kerja, menambah biaya penyimpanan, dan menyita kapasitas gudang.*
+>
+> **Main Question:**  
+> **Bagaimana mengoptimalkan portofolio produk dan pengelolaan stok agar modal kerja serta kapasitas gudang dapat dimanfaatkan secara efisien?**
 
+---
 
+## 🛠️ Data & Methodology
 
-### Dataset Information
+Proyek ini menggunakan **Data Retail** (terdiri dari 14 tabel relational) dengan fokus analisis pada 182 Jenis Produk (*SKU*). 
 
+Metodologi analisis dilakukan melalui tahap:
+1. **Categorization & Segmentation:** Pengelompokan produk berdasarkan pergerakan stok (*Fast, Medium, Slow Moving*) dan kontribusi pendapatan (*Top Contributor vs Low Contributor*).
+2. **Cross-Tabulation Matrix:** Pemetaan matriks silang untuk mengidentifikasi segmen produk yang paling produktif maupun yang problematik.
+3. **Financial & Operational Impact Evaluation:** Analisis hubungan antara persentase margin (80%+) vs. nominal arus kas nyata.
 
+---
 
-\* Dataset: Marketing Campaign Dataset
+## 💡 Key Findings
 
-\* Total Records: 100,000
+* **Profil Keuangan Sehat:** Secara umum, portofolio memiliki potensi margin yang sangat tebal (di atas 80%) dan didominasi oleh pergerakan stok *Medium* dan *Fast Moving*.
+* **Segmen Problematik Identified:** Ditemukan kelompok produk di segmen **Low Contributor & Slow Moving** yang penjualannya lambat dan kontribusi omzetnya sangat minim.
+* **Risiko Operasional:** Keberadaan segmen problematik ini terbukti mengunci modal kerja (*holding cost*) dan memenuhi kapasitas gudang tanpa memberikan imbal hasil nominal yang signifikan.
 
-\* Total Columns: 16
+---
 
-\* Analysis Tool: Power BI (Dashboard), Python (EDA \& Statistical Analysis)
+## 🎯 Actionable Recommendations
 
+1. **Cuci Gudang Terarah (*Clearance Sale*):**  
+   Gelar program diskon atau paket promo khusus untuk kelompok *Low Contributor & Slow Moving* guna mencairkan sisa stok menjadi uang tunai secara cepat.
+2. **Hentikan Restok Otomatis (*Phasing Out*):**  
+   Stop pembelian ulang (*reorder*) secara otomatis untuk kelompok produk ini dan alihkan ke sistem pemesanan *Just-In-Time* (berdasarkan permintaan khusus).
+3. **Re-alokasi Modal & Gudang (*Growth Focus*):**  
+   Arahkan kembali anggaran belanja dan ruang penyimpanan yang terbebas untuk memperkuat stok produk *Fast* dan *Medium Moving* agar terhindar dari kondisi kehabisan stok (*stockout*).
 
+---
 
-### **Business Question**
+## 🔮 Next Reflection & Future Analysis
 
+Untuk pengembangan analisis tingkat lanjut (*Advanced BI Analysis*), proyek ini dapat diperluas ke 3 fokus utama:
 
+| Area Analisis | Focus & Objectives | Target Tables |
+| :--- | :--- | :--- |
+| **Efektivitas Kampanye** | Mengukur *ROI* biaya promo untuk memastikan efisiensi anggaran *marketing*. | `campanhas`, `vendas`, `clientes` |
+| **Retur & Vendor Quality** | Evaluasi penyebab retur produk dan performa pasokan vendor pemicu *Slow Moving*. | `devolucoes`, `avaliacoes`, `fornecedores` |
+| **Loyalitas Pelanggan (CLV)** | Memetakan profil pembeli utama berulang untuk meningkatkan retensi pelanggan. | `clientes`, `historico_vendas`, `satisfacao` |
 
-1\. Is the campaign performing effectively across the marketing funnel?
-
-2\. Which factors are associated with higher CTR?
-
-3\. Which campaign attributes generate the best business outcomes?
-
-
-
-
-
-### **Dashboard 1: Campaign Funnel Analysis**
-
-
-
-#### **Objective**
-
-
-
-Evaluate overall campaign performance from Impression to Click to Conversion.
-
-
-
-#### **Key Findings**
-
-
-
-* The campaign funnel shows a healthy progression from impressions to clicks and conversions.
-* Median CTR is approximately 10%, which is considered strong performance in digital marketing.
-* No significant bottleneck was found within the funnel stages.
-
-
-
-#### **Insight**
-
-
-
-The campaign is generally successful in attracting audience attention and generating conversions. Therefore, the analysis proceeds to identify the factors associated with higher CTR performance.
-
-
-
-### **Dashboard 2: CTR Driver Analysis**
-
-
-
-#### **Objective**
-
-
-
-Identify campaign characteristics associated with higher CTR using a Decomposition Tree.
-
-
-
-#### **Key Findings**
-
-
-
-| Factor           | Best Performing Category | Median CTR |
-
-| ---------------- | ------------------------ | ---------- |
-
-| Campaign Type    | Social Media             | 10.06%     |
-
-| Channel Used     | YouTube                  | 10.32%     |
-
-| Target Audience  | Women 25–34              | 10.90%     |
-
-| Customer Segment | Tech Enthusiasts         | 12.56%     |
-
-
-
-#### **Insight**
-
-
-
-Higher CTR is associated with specific campaign configurations. Social Media campaigns distributed through YouTube perform particularly well, especially when targeting Women aged 25–34 and Tech Enthusiasts.
-
-
-
-
-
-### **Dashboard 3: Profitability Analysis**
-
-
-
-#### **Objective**
-
-
-
-Evaluate campaign profitability and business efficiency through ROI, CPA, and Conversion Rate.
-
-
-
-#### ROI by Channel
-
-
-
-| Channel    | Average ROI |
-
-| ---------- | ----------- |
-
-| Email      | \~5.01x      |
-
-| YouTube    | \~5.01x      |
-
-| Website    | \~5.01x      |
-
-| Google Ads | \~5.01x      |
-
-| Facebook   | \~5.00x      |
-
-| Instagram  | \~4.98x      |
-
-
-
-#### **CPA by Campaign Type**
-
-
-
-| Campaign Type | Median CPA |
-
-| ------------- | ---------- |
-
-| Email         | \~$338K     |
-
-| Search        | \~$334K     |
-
-| Display       | \~$333K     |
-
-| Social Media  | \~$332K     |
-
-| Influencer    | \~$332K     |
-
-
-
-#### **Conversion Rate by Target Audience**
-
-
-
-Median Conversion Rate is approximately 8% across audience groups.
-
-
-
-#### **Insight**
-
-
-
-* ROI performance is highly consistent across channels.
-* CPA differences between campaign types are relatively small.
-* Conversion performance remains stable across audience segments.
-* Overall, the campaign portfolio demonstrates balanced profitability and efficiency.
-
-
-
-
-
-### **Final Conclusion**
-
-
-
-The marketing campaigns demonstrate strong overall performance.
-
-
-
-Key findings include:
-
-
-
-* Funnel performance remains healthy with a strong median CTR.
-* Social Media campaigns achieve the highest CTR.
-* YouTube is the strongest performing channel for audience engagement.
-* Women aged 25–34 and Tech Enthusiasts represent the most responsive audience groups.
-* ROI remains consistently positive across channels.
-* No major profitability issues were identified across campaign types.
-
-
-
-### **Business Recommendations**
-
-
-
-1\. Increase investment in Social Media campaigns due to their superior CTR performance.
-
-2\. Prioritize YouTube as a primary acquisition channel.
-
-3\. Develop more targeted campaigns for Women aged 25–34 and Tech Enthusiasts.
-
-4\. Continue monitoring CPA efficiency while scaling high-performing channels.
-
-5\. Maintain a balanced channel mix since profitability remains stable across platforms.
-
-
-
-
-
-### **Tools Used**
-
-
-
-* Power BI
-* Python (Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn)
-
-
-
-
-
-### **Author**
-
-
-
-Risqi Novianti
-
-
-
-Aspiring Data Analyst | Business Analytics Enthusiast
-
+---
